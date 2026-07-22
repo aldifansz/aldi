@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Calon Anggota MPK 2026/2027</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            body {
+                background: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #d1d5db !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <!-- Top Action Bar (No Print) -->
+    <div class="max-w-3xl mx-auto mb-6 flex justify-between items-center no-print">
+        <div class="flex items-center space-x-2">
+            <span class="inline-block w-4 h-4 bg-red-600 rounded-full"></span>
+            <span class="inline-block w-4 h-4 bg-yellow-400 rounded-full"></span>
+            <span class="inline-block w-4 h-4 bg-blue-600 rounded-full"></span>
+            <span class="text-sm font-semibold text-gray-700">MPK Form 2026/2027</span>
+        </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="max-w-3xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden border border-gray-200 print-shadow-none">
+        
+        <!-- Decorative Header Bar -->
+        <div class="h-3 bg-gradient-to-r from-red-600 via-yellow-400 to-blue-600"></div>
+
+        <div class="p-8 sm:p-12">
+            
+            <!-- Header Title -->
+            <div class="text-center border-b pb-6 mb-8">
+                <span class="text-xs font-bold tracking-widest text-blue-600 uppercase bg-blue-50 py-1 px-3 rounded-full">Penerimaan Pengurus Baru</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">FORMULIR PENDAFTARAN CALON ANGGOTA MPK</h1>
+                <h2 class="text-lg font-semibold text-gray-700 mt-1">PERIODE 2026/2027</h2>
+                <h3 class="text-md font-medium text-red-600 mt-1">[NAMA SEKOLAH ANDA]</h3>
+            </div>
+
+            <!-- Instructions -->
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg mb-8 text-sm text-blue-900">
+                <p class="font-bold mb-1">Petunjuk Pengisian:</p>
+                <ol class="list-decimal list-inside space-y-1 text-gray-700">
+                    <li>Isi formulir dengan lengkap dan benar secara online atau cetak.</li>
+                    <li>Klik tombol <span class="font-semibold text-emerald-600">"Kirim ke WhatsApp Panitia"</span> untuk mengirim data langsung ke panitia seleksi.</li>
+                </ol>
+            </div>
+
+            <form id="mpkForm" class="space-y-8" onsubmit="event.preventDefault(); sendToWhatsApp();">
+
+                <!-- BAGIAN I: DATA PRIBADI -->
+                <div>
+                    <div class="flex items-center space-x-2 border-b-2 border-yellow-400 pb-2 mb-4">
+                        <span class="bg-yellow-400 text-gray-900 font-bold text-xs px-2.5 py-1 rounded">BAGIAN I</span>
+                        <h3 class="text-lg font-bold text-gray-800">DATA PRIBADI</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4 text-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center">
+                            <label class="w-full sm:w-1/3 font-medium text-gray-700 mb-1 sm:mb-0">Nama Lengkap:</label>
+                            <input type="text" id="namaLengkap" placeholder="Masukkan nama lengkap" class="w-full sm:w-2/3 border-b border-gray-400 focus:border-blue-600 focus:outline-none py-1 bg-transparent">
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center">
+                            <label class="w-full sm:w-1/3 font-medium text-gray-700 mb-1 sm:mb-0">Nama Panggilan:</label>
+                            <input type="text" id="namaPanggilan" placeholder="Masukkan nama panggilan" class="w-full sm:w-2/3 border-b border-gray-400 focus:border-blue-600 focus:outline-none py-1 bg-transparent">
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center">
+                            <label class="w-full sm:w-1/3 font-medium text-gray-700 mb-1 sm:mb-0">Kelas / Nomor Absen:</label>
+                            <input type="text" id="kelasAbsen" placeholder="Contoh: XI IPA 1 / 15" class="w-full sm:w-2/3 border-b border-gray-400 focus:border-blue-600 focus:outline-none py-1 bg-transparent">
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center">
+                            <label class="w-full sm:w-1/3 font-medium text-gray-700 mb-1 sm:mb-0">NISN:</label>
+                            <input type="text" id="nisn" placeholder="Nomor Induk Siswa Nasional" class="w-full sm:w-2/3 border-b border-gray-400 focus:border-blue-600 focus:outline-none py-1 bg-transparent">
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center">
+                            <label class="w-full sm:w-1/3 font-medium text-gray-700 mb-1 sm:mb-0">Jenis Kelamin:</label>
+                            <div class="w-full sm:w-2/3 flex space-x-6 py-1">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="jk" value="Laki-laki" class="text-blue-600 focus:ring-blue-500">
+                                    <span>Laki-laki</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="jk" value="Perempuan" class="text-blue-600 focus:ring-blue-500">
+                                    <span>Perempuan</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center">
+                            <label class="w-full sm:w-1/3 font-medium text-gray-700 mb-1 sm:mb-0">Tempat, Tanggal Lahir:</label>
+                            <input type="text" id="ttl" placeholder="Kota, DD/MM/YYYY" class="w-full sm:w-2/3 border-b border-gray-400 focus:border-blue-600 focus:outline-none py-1 bg-transparent">
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center">
+                            <label class="w-full sm:w-1/3 font-medium text-gray-700 mb-1 sm:mb-0">Alamat Rumah:</label>
+                            <input type="text" id="alamat" placeholder="Alamat lengkap tempat tinggal" class="w-full sm:w-2/3 border-b border-gray-400 focus:border-blue-600 focus:outline-none py-1 bg-transparent">
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center">
+                            <label class="w-full sm:w-1/3 font-medium text-gray-700 mb-1 sm:mb-0">Nomor WhatsApp (Aktif):</label>
+                            <input type="text" id="noWa" placeholder="08xxxxxxxxxx" class="w-full sm:w-2/3 border-b border-gray-400 focus:border-blue-600 focus:outline-none py-1 bg-transparent">
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center">
+                            <label class="w-full sm:w-1/3 font-medium text-gray-700 mb-1 sm:mb-0">Media Sosial / Instagram:</label>
+                            <input type="text" id="ig" placeholder="@username" class="w-full sm:w-2/3 border-b border-gray-400 focus:border-blue-600 focus:outline-none py-1 bg-transparent">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN II: RIWAYAT ORGANISASI -->
+                <div>
+                    <div class="flex items-center space-x-2 border-b-2 border-red-600 pb-2 mb-4">
+                        <span class="bg-red-600 text-white font-bold text-xs px-2.5 py-1 rounded">BAGIAN II</span>
+                        <h3 class="text-lg font-bold text-gray-800">RIWAYAT ORGANISASI & PENGALAMAN</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-3">Tuliskan pengalaman organisasi atau kepanitiaan yang pernah Anda ikuti:</p>
+
+                    <div class="space-y-3">
+                        <input type="text" id="org1" placeholder="1. Nama Organisasi - Jabatan - Tahun" class="w-full border-b border-gray-300 py-1 text-sm focus:border-blue-600 focus:outline-none">
+                        <input type="text" id="org2" placeholder="2. Nama Organisasi - Jabatan - Tahun" class="w-full border-b border-gray-300 py-1 text-sm focus:border-blue-600 focus:outline-none">
+                        <input type="text" id="org3" placeholder="3. Nama Organisasi - Jabatan - Tahun" class="w-full border-b border-gray-300 py-1 text-sm focus:border-blue-600 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- BAGIAN III: MOTIVASI & KOMITMEN -->
+                <div>
+                    <div class="flex items-center space-x-2 border-b-2 border-blue-600 pb-2 mb-4">
+                        <span class="bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded">BAGIAN III</span>
+                        <h3 class="text-lg font-bold text-gray-800">MOTIVASI & KOMITMEN</h3>
+                    </div>
+
+                    <div class="space-y-4 text-sm text-gray-700">
+                        <div>
+                            <label class="block font-medium mb-1">1. Apa motivasi utama Anda mendaftarkan diri sebagai anggota MPK?</label>
+                            <textarea id="motivasi" rows="3" placeholder="Tuliskan motivasi Anda..." class="w-full border border-gray-300 rounded-lg p-3 bg-gray-50 focus:outline-none focus:border-blue-600"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1">2. Menurut pemahaman Anda, apa perbedaan utama antara tugas OSIS dan tugas MPK?</label>
+                            <textarea id="perbedaan" rows="3" placeholder="Tuliskan pemahaman Anda..." class="w-full border border-gray-300 rounded-lg p-3 bg-gray-50 focus:outline-none focus:border-blue-600"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1">3. Kontribusi apa yang akan Anda berikan untuk meningkatkan kinerja pengawasan dan legislasi MPK?</label>
+                            <textarea id="kontribusi" rows="3" placeholder="Tuliskan bentuk kontribusi..." class="w-full border border-gray-300 rounded-lg p-3 bg-gray-50 focus:outline-none focus:border-blue-600"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1">4. Apakah Anda siap mematuhi seluruh aturan sekolah dan berkomitmen meluangkan waktu untuk MPK?</label>
+                            <div class="flex space-x-6 mt-2">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="komitmen" value="Ya, saya siap" class="text-blue-600 focus:ring-blue-500">
+                                    <span class="font-medium">Ya, saya siap</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="komitmen" value="Tidak" class="text-blue-600 focus:ring-blue-500">
+                                    <span class="font-medium">Tidak</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN IV: SURAT PERNYATAAN ORANG TUA / WALI -->
+                <div>
+                    <div class="flex items-center space-x-2 border-b-2 border-yellow-400 pb-2 mb-4">
+                        <span class="bg-yellow-400 text-gray-900 font-bold text-xs px-2.5 py-1 rounded">BAGIAN IV</span>
+                        <h3 class="text-lg font-bold text-gray-800">SURAT PERNYATAAN ORANG TUA / WALI</h3>
+                    </div>
+
+                    <div class="text-sm text-gray-700 space-y-3 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <p>Yang bertanda tangan di bawah ini selaku orang tua/wali dari siswa:</p>
+                        <div class="grid grid-cols-1 gap-2 pl-4">
+                            <div>• Nama Orang Tua/Wali: <input type="text" id="ortuNama" placeholder="Nama Orang Tua" class="border-b border-gray-400 bg-transparent px-1 focus:outline-none"></div>
+                            <div>• Pekerjaan: <input type="text" id="ortuPekerjaan" placeholder="Pekerjaan" class="border-b border-gray-400 bg-transparent px-1 focus:outline-none"></div>
+                            <div>• No. Telepon/HP: <input type="text" id="ortuHp" placeholder="No HP Orang Tua" class="border-b border-gray-400 bg-transparent px-1 focus:outline-none"></div>
+                        </div>
+                        <p class="pt-2 leading-relaxed font-medium">
+                            Memberikan izin kepada anak saya untuk mengikuti seleksi dan menjadi pengurus MPK Periode 2026/2027.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Submit WhatsApp Button Section at the bottom -->
+        <div class="pt-6 border-t border-gray-200 text-center no-print">
+            <button type="button" onclick="sendToWhatsApp()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                <span>Kirim Formulir ke WhatsApp Panitia</span>
+            </button>
+            <p class="text-xs text-gray-500 mt-2">Nomor WhatsApp Panitia: <strong>+62 858-6923-2895</strong></p>
+        </div>
+
+    </form>
+
+</div>
+
+<!-- Footer Accent -->
+<div class="h-2 bg-gradient-to-r from-blue-600 via-yellow-400 to-red-600"></div>
+</div>
+
+<!-- Script to format and send WhatsApp message -->
+<script>
+function sendToWhatsApp() {
+    // Nomor WhatsApp Panitia yang diperbarui
+    const nomorPanitia = "6285869232895"; 
+
+    const namaLengkap = document.getElementById('namaLengkap').value || '-';
+            const namaPanggilan = document.getElementById('namaPanggilan').value || '-';
+            const kelasAbsen = document.getElementById('kelasAbsen').value || '-';
+            const nisn = document.getElementById('nisn').value || '-';
+            
+            const jkElement = document.querySelector('input[name="jk"]:checked');
+            const jk = jkElement ? jkElement.value : '-';
+
+            const ttl = document.getElementById('ttl').value || '-';
+            const alamat = document.getElementById('alamat').value || '-';
+            const noWa = document.getElementById('noWa').value || '-';
+            const ig = document.getElementById('ig').value || '-';
+
+            const org1 = document.getElementById('org1').value || '-';
+            const org2 = document.getElementById('org2').value || '-';
+            const org3 = document.getElementById('org3').value || '-';
+
+            const motivasi = document.getElementById('motivasi').value || '-';
+            const perbedaan = document.getElementById('perbedaan').value || '-';
+            const kontribusi = document.getElementById('kontribusi').value || '-';
+
+            const komitmenElement = document.querySelector('input[name="komitmen"]:checked');
+            const komitmen = komitmenElement ? komitmenElement.value : '-';
+
+            const ortuNama = document.getElementById('ortuNama').value || '-';
+            const ortuPekerjaan = document.getElementById('ortuPekerjaan').value || '-';
+            const ortuHp = document.getElementById('ortuHp').value || '-';
+
+            // Menyusun format pesan WhatsApp
+            const pesan = `*FORMIR PENDAFTARAN CALON MPK 2026/2027*%0A%0A` +
+                `*I. DATA PRIBADI*%0A` +
+                `- Nama Lengkap: ${namaLengkap}%0A` +
+                `- Nama Panggilan: ${namaPanggilan}%0A` +
+                `- Kelas / Absen: ${kelasAbsen}%0A` +
+                `- NISN: ${nisn}%0A` +
+                `- Jenis Kelamin: ${jk}%0A` +
+                `- TTL: ${ttl}%0A` +
+                `- Alamat: ${alamat}%0A` +
+                `- No. WhatsApp: ${noWa}%0A` +
+                `- Instagram: ${ig}%0A%0A` +
+                `*II. RIWAYAT ORGANISASI*%0A` +
+                `1. ${org1}%0A` +
+                `2. ${org2}%0A` +
+                `3. ${org3}%0A%0A` +
+                `*III. MOTIVASI & KOMITMEN*%0A` +
+                `- Motivasi: ${motivasi}%0A` +
+                `- Perbedaan OSIS & MPK: ${perbedaan}%0A` +
+                `- Kontribusi: ${kontribusi}%0A` +
+                `- Siap Patuh Aturan: ${komitmen}%0A%0A` +
+                `*IV. PERNYATAAN ORANG TUA*%0A` +
+                `- Nama Wali: ${ortuNama}%0A` +
+                `- Pekerjaan: ${ortuPekerjaan}%0A` +
+                `- No HP Wali: ${ortuHp}%0A%0A` +
+                `_Data ini dikirim secara otomatis melalui Formulir Online MPK._`;
+
+            // Membuka tautan WhatsApp
+            const urlWhatsApp = `https://wa.me/${6285866135585
+            }?text=${pesan}`;
+            window.open(urlWhatsApp, '_blank');
+        }
+    </script>
+</body>
+</html>
